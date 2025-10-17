@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - Young Hearts Innovation{% endblock %}
+
+{% block content %}
+<div class="bg-gradient-to-r from-purple-600 to-purple-800 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-5xl font-bold mb-4">About Young Hearts Innovation</h1>
+        <p class="text-xl text-purple-100 max-w-3xl mx-auto">Empowering young people with comprehensive sexual health education since 2015</p>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <!-- Our Story -->
+    <section class="mb-16">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-4">Our Story</h2>
+                <p class="text-gray-600 mb-4">Young Hearts Innovation was founded with a simple but powerful vision: to create a world where every young person has access to comprehensive, accurate, and stigma-free sexual health education.</p>
+                <p class="text-gray-600 mb-4">We recognized that many young people were making critical health decisions without access to reliable information. Through evidence-based programs, community engagement, and advocacy, we've helped thousands of youth across the region make informed choices about their sexual health.</p>
+                <p class="text-gray-600">Today, we continue to expand our reach, developing innovative programs and resources that address the evolving needs of young people in an ever-changing world.</p>
+            </div>
+            <div class="bg-purple-100 rounded-xl p-8">
+                <div class="grid grid-cols-2 gap-6 text-center">
+                    <div>
+                        <div class="text-4xl font-bold text-purple-600 mb-2">10K+</div>
+                        <div class="text-gray-600">Youth Reached</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-purple-600 mb-2">50+</div>
+                        <div class="text-gray-600">Programs</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-purple-600 mb-2">100+</div>
+                        <div class="text-gray-600">Schools</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-purple-600 mb-2">25+</div>
+                        <div class="text-gray-600">Partners</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mb-16">
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mb-4">
+                    <span class="text-white text-2xl">🎯</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Our Mission</h3>
+                <p class="text-gray-600">To provide comprehensive, evidence-based sexual health education that empowers young people to make informed decisions about their health, relationships, and well-being while creating supportive environments free from stigma and discrimination.</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mb-4">
+                    <span class="text-white text-2xl">👁️</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Our Vision</h3>
+                <p class="text-gray-600">A world where every young person has the knowledge, skills, and support they need to make healthy choices about their sexual and reproductive health, leading to healthier individuals, relationships, and communities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="mb-16">
+        <h2 class="text-3xl font-bold text-center mb-12">Our Core Values</h2>
+        <div class="grid md:grid-cols-4 gap-6">
+            <div class="text-center">
+                <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-white text-2xl">✨</span>
+                </div>
+                <h4 class="font-bold mb-2">Empowerment</h4>
+                <p class="text-sm text-gray-600">Giving young people the tools and confidence to make informed decisions</p>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-white text-2xl">🔬</span>
+                </div>
+                <h4 class="font-bold mb-2">Evidence-Based</h4>
+                <p class="text-sm text-gray-600">Using scientifically proven methods and accurate information</p>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-white text-2xl">🤗</span>
+                </div>
+                <h4 class="font-bold mb-2">Inclusivity</h4>
+                <p class="text-sm text-gray-600">Creating safe spaces for all regardless of identity or background</p>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-white text-2xl">💪</span>
+                </div>
+                <h4 class="font-bold mb-2">Advocacy</h4>
+                <p class="text-sm text-gray-600">Fighting for policies that support comprehensive sexual health education</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section>
+        <h2 class="text-3xl font-bold text-center mb-12">Meet Our Team</h2>
+        <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-8">
+            {% for member in team_members %}
+            <div class="text-center">
+                <div class="mb-4 overflow-hidden rounded-xl">
+                    <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="w-full h-64 object-cover hover:scale-105 transition duration-300">
+                </div>
+                <h3 class="font-bold text-lg">{{ member.name }}</h3>
+                <p class="text-purple-600 text-sm mb-2">{{ member.position }}</p>
+                <p class="text-gray-600 text-sm">{{ member.bio|truncatewords:20 }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

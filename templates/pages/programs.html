@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Programs - Young Hearts Innovation{% endblock %}
+
+{% block content %}
+<div class="bg-gradient-to-r from-purple-600 to-purple-800 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-5xl font-bold mb-4">Our Programs</h1>
+        <p class="text-xl text-purple-100 max-w-3xl mx-auto">Comprehensive sexual health education programs designed for diverse audiences and needs</p>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="space-y-12">
+        {% for program in programs %}
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden {% if forloop.counter|divisibleby:2 %}md:flex-row-reverse{% endif %} md:flex">
+            <div class="md:w-2/5">
+                <img src="{{ program.image.url }}" alt="{{ program.title }}" class="w-full h-full object-cover">
+            </div>
+            <div class="md:w-3/5 p-8">
+                <div class="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium mb-4">
+                    {{ program.target_audience }}
+                </div>
+                <h2 class="text-3xl font-bold mb-4">{{ program.title }}</h2>
+                <div class="prose max-w-none text-gray-600 mb-6">
+                    {{ program.description|safe }}
+                </div>
+                <a href="{% url 'contact' %}" class="gradient-bg text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition inline-block">Learn More</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center py-12">
+            <p class="text-gray-500 text-lg">No programs available at the moment.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Call to Action -->
+<section class="gradient-bg text-white py-16 mt-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-4xl font-bold mb-4">Interested in Our Programs?</h2>
+        <p class="text-xl mb-8 text-purple-100">Contact us to bring our programs to your school, community, or organization</p>
+        <a href="{% url 'contact' %}" class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition inline-block">Get in Touch</a>
+    </div>
+</section>
+{% endblock %}

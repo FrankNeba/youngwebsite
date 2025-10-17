@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Resources - Young Hearts Innovation{% endblock %}
+
+{% block content %}
+<div class="bg-gradient-to-r from-purple-600 to-purple-800 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-5xl font-bold mb-4">Resources</h1>
+        <p class="text-xl text-purple-100 max-w-3xl mx-auto">Free educational materials and tools to support sexual health awareness</p>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <!-- Filter Tabs -->
+    <div class="flex flex-wrap gap-2 mb-8">
+        <a href="{% url 'resources' %}" class="px-4 py-2 {% if not request.GET.type %}gradient-bg text-white{% else %}bg-gray-200 text-gray-700{% endif %} rounded-lg font-medium hover:opacity-90 transition">All Resources</a>
+        {% for type_code, type_name in resource_types %}
+        <a href="?type={{ type_code }}" class="px-4 py-2 {% if request.GET.type == type_code %}gradient-bg text-white{% else %}bg-gray-200 text-gray-700{% endif %} rounded-lg font-medium hover:opacity-90 transition">{{ type_name }}</a>
+        {% endfor %}
+    </div>
+
+    <!-- Resources Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for resource in resources %}
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+            {% if resource.thumbnail %}
+            <img src="{{ resource.thumbnail.url }}" alt="{{ resource.title }}" class="w-full h-48 object-cover">
+            {% else %}
+            <div class="w-full h-48 gradient-bg flex items-center justify-center">
+                <span class="text-white text-6xl">
+                    {% if resource.resource_type == 'guide' %}📖
+                    {% elif resource.resource_type == 'infographic' %}📊
+                    {% elif resource.resource_type == 'video' %}🎥
+                    {% elif resource.resource_type == 'article' %}📰
+                    {% else %}🛠️{% endif %}
+                </span>
+            </div>
+            {% endif %}
+            
+            <div class="p-6">
+                <div class="inline-block px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium mb-3">
+                    {{ resource.get_resource_type_display }}
+                </div>
+                
+                <h3 class="text-xl font-bold mb-2">{{ resource.title }}</h3>
+                <p class="text-gray-600 text-sm mb-4">{{ resource.description|truncatewords:20 }}</p>
+                
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-500">{{ resource.downloads }} downloads</span>
+                    {% if resource.file %}
+                    <a href="{{ resource.file.url }}" download class="text-purple-600 font-semibold hover:text-purple-700 transition">Download →</a>
+                    {% elif resource.external_link %}
+                    <a href="{{ resource.external_link }}" target="_blank" class="text-purple-600 font-semibold hover:text-purple-700 transition">View →</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full text-center py-12">
+            <p class="text-gray-500 text-lg">No resources available.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Newsletter CTA -->
+<section class="gradient-bg text-white py-16 mt-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-4xl font-bold mb-4">Get New Resources Delivered</h2>
+        <p class="text-xl mb-8 text-purple-100">Subscribe to our newsletter and never miss new educational materials</p>
+        <form method="post" action="{% url 'home' %}" class="max-w-md mx-auto">
+            {% csrf_token %}
+            <div class="flex gap-2">
+                <input type="email" name="email" placeholder="Enter your email" class="flex-1 px-4 py-3 rounded-lg text-gray-900" required>
+                <button type="submit" class="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">Subscribe</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
